@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel - Plan lekcji</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7ff;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e6f0ff;
+        }
+
+        h1 {
+            color: #0050b3;
+            font-size: 24px;
+        }
+
+        .teacher-selection {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #e6f7ff;
+            border-radius: 8px;
+        }
+
+        .teacher-selection label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #0050b3;
+        }
+
+        .teacher-selection select {
+            width: 300px;
+            padding: 12px;
+            border: 2px solid #cce0ff;
+            border-radius: 6px;
+            font-size: 16px;
+            color: #333;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .teacher-selection select:focus {
+            outline: none;
+            border-color: #1890ff;
+            box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.2);
+        }
+
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .timetable th {
+            background-color: #0050b3;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .timetable td {
+            border: 1px solid #cce0ff;
+            padding: 10px;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        .timetable .time-column {
+            background-color: #e6f7ff;
+            font-weight: 600;
+            color: #0050b3;
+            width: 120px;
+        }
+
+        .lesson {
+            position: relative;
+            padding: 8px;
+            background-color: #f0f7ff;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+        .lesson-content {
+            margin-bottom: 5px;
+        }
+
+        .room-select {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #cce0ff;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        .btn {
+            background-color: #1890ff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #0050b3;
+        }
+
+        .weekday-heading {
+            font-weight: 600;
+        }
+
+        .empty-cell {
+            background-color: #f9fbff;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Panel administracyjny - Plan lekcji</h1>
+        <button class="btn" onclick="location.href='login.html'">Wyloguj</button>
+    </header>
+
+    <div class="teacher-selection">
+        <label for="teacher">Wybierz nauczyciela:</label>
+        <select id="teacher" onchange="showTimetable()">
+            <option value="">-- Wybierz z listy --</option>
+            <option value="AZ">AZ - Matematyka</option>
+            <option value="Sy">Sy - Programowanie</option>
+            <option value="PB">PB - Język angielski</option>
+            <option value="Sz">Sz - Testowanie</option>
+            <option value="KC">KC - Język polski</option>
+            <option value="Wa">Wa - WF</option>
+        </select>
+    </div>
+
+    <div id="timetableContainer" style="display:none">
+        <table class="timetable">
+            <thead>
+            <tr>
+                <th>Nr</th>
+                <th>Godziny</th>
+                <th>Poniedziałek</th>
+                <th>Wtorek</th>
+                <th>Środa</th>
+                <th>Czwartek</th>
+                <th>Piątek</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="time-column">0</td>
+                <td class="time-column">7:10-7:55</td>
+                <td class="empty-cell"></td>
+                <td class="empty-cell"></td>
+                <td class="empty-cell"></td>
+                <td class="empty-cell"></td>
+                <td class="empty-cell"></td>
+            </tr>
+            <tr>
+                <td class="time-column">1</td>
+                <td class="time-column">8:00-8:45</td>
+                <td class="empty-cell"></td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">doradz. zaw. Sh</div>
+                        <select class="room-select">
+                            <option selected>302</option>
+                            <option>303</option>
+                            <option>304</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">prog.apl.mob-1/2 Sy</div>
+                        <select class="room-select">
+                            <option selected>314</option>
+                            <option>315</option>
+                            <option>316</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">j.angielski-2/2 PB</div>
+                        <select class="room-select">
+                            <option selected>213</option>
+                            <option>214</option>
+                            <option>215</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">rel-1/1 #r1</div>
+                        <select class="room-select">
+                            <option selected>11</option>
+                            <option>12</option>
+                            <option>13</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="time-column">2</td>
+                <td class="time-column">8:50-9:35</td>
+                <td class="empty-cell"></td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">r_matematyka AZ</div>
+                        <select class="room-select">
+                            <option selected>215</option>
+                            <option>216</option>
+                            <option>217</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">prog.apl.mob-1/2 Sy</div>
+                        <select class="room-select">
+                            <option selected>314</option>
+                            <option>315</option>
+                            <option>316</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">wf-1/2 Wa</div>
+                        <select class="room-select">
+                            <option selected>sg1</option>
+                            <option>sg2</option>
+                            <option>sg3</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">test.dok.apl-1/2 Sz</div>
+                        <select class="room-select">
+                            <option selected>315</option>
+                            <option>316</option>
+                            <option>317</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="time-column">3</td>
+                <td class="time-column">9:45-10:30</td>
+                <td class="empty-cell"></td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">r_informat.-1/2 Kś</div>
+                        <select class="room-select">
+                            <option selected>316</option>
+                            <option>317</option>
+                            <option>318</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">pr.apl.z.web-1/2 Sy</div>
+                        <select class="room-select">
+                            <option selected>314</option>
+                            <option>315</option>
+                            <option>316</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">wf-1/2 Wa</div>
+                        <select class="room-select">
+                            <option selected>sg1</option>
+                            <option>sg2</option>
+                            <option>sg3</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">test.dok.apl-1/2 Sz</div>
+                        <select class="room-select">
+                            <option selected>315</option>
+                            <option>316</option>
+                            <option>317</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="time-column">4</td>
+                <td class="time-column">10:40-11:25</td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">test.dok.apl-1/2 PK</div>
+                        <select class="room-select">
+                            <option selected>312</option>
+                            <option>313</option>
+                            <option>314</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">prog.apl.mob-1/2 AK</div>
+                        <select class="room-select">
+                            <option selected>208</option>
+                            <option>209</option>
+                            <option>210</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">pr.apl.z.web-1/2 Sy</div>
+                        <select class="room-select">
+                            <option selected>314</option>
+                            <option>315</option>
+                            <option>316</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">j.polski KC</div>
+                        <select class="room-select">
+                            <option selected>303</option>
+                            <option>304</option>
+                            <option>305</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">wos BW</div>
+                        <select class="room-select">
+                            <option selected>102</option>
+                            <option>103</option>
+                            <option>104</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="time-column">5</td>
+                <td class="time-column">11:35-12:20</td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">test.dok.apl-1/2 PK</div>
+                        <select class="room-select">
+                            <option selected>312</option>
+                            <option>313</option>
+                            <option>314</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">prog.apl.mob-1/2 AK</div>
+                        <select class="room-select">
+                            <option selected>208</option>
+                            <option>209</option>
+                            <option>210</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">prog.apl.des-1/2 Kś</div>
+                        <select class="room-select">
+                            <option selected>316</option>
+                            <option>317</option>
+                            <option>318</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">j.polski KC</div>
+                        <select class="room-select">
+                            <option selected>303</option>
+                            <option>304</option>
+                            <option>305</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">pr.apl.z.web-2/2 Bd</div>
+                        <select class="room-select">
+                            <option selected>318</option>
+                            <option>319</option>
+                            <option>320</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="time-column">6</td>
+                <td class="time-column">12:45-13:30</td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">j.niemiecki-1/2 MN</div>
+                        <select class="room-select">
+                            <option selected>210</option>
+                            <option>211</option>
+                            <option>212</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">j.angielski-1/2 PB</div>
+                        <select class="room-select">
+                            <option selected>213</option>
+                            <option>214</option>
+                            <option>215</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">prog.apl.des-1/2 Kś</div>
+                        <select class="room-select">
+                            <option selected>316</option>
+                            <option>317</option>
+                            <option>318</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">zaj.z wych AZ</div>
+                        <select class="room-select">
+                            <option selected>215</option>
+                            <option>216</option>
+                            <option>217</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">pr.apl.z.web-2/2 Bd</div>
+                        <select class="room-select">
+                            <option selected>318</option>
+                            <option>319</option>
+                            <option>320</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="time-column">7</td>
+                <td class="time-column">13:35-14:20</td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">j.angielski-1/2 PB</div>
+                        <select class="room-select">
+                            <option selected>213</option>
+                            <option>214</option>
+                            <option>215</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">historia Ko</div>
+                        <select class="room-select">
+                            <option selected>103</option>
+                            <option>104</option>
+                            <option>105</option>
+                        </select>
+                    </div>
+                </td>
+                <td class="empty-cell"></td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">matematyka AZ</div>
+                        <select class="room-select">
+                            <option selected>215</option>
+                            <option>216</option>
+                            <option>217</option>
+                        </select>
+                    </div>
+                </td>
+                <td class="empty-cell"></td>
+            </tr>
+            <tr>
+                <td class="time-column">8</td>
+                <td class="time-column">14:25-15:10</td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">wf-1/2 Wa</div>
+                        <select class="room-select">
+                            <option selected>sg1</option>
+                            <option>sg2</option>
+                            <option>sg3</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">pr.apl.z.web-1/2 Bd</div>
+                        <select class="room-select">
+                            <option selected>318</option>
+                            <option>319</option>
+                            <option>320</option>
+                        </select>
+                    </div>
+                </td>
+                <td class="empty-cell"></td>
+                <td>
+                    <div class="lesson">
+                        <div class="lesson-content">matematyka AZ</div>
+                        <select class="room-select">
+                            <option selected>215</option>
+                        <option>216</option>
+                        <option>217</option>
+                        </select>
+                    </div>
+                </td>
+                <td class="empty-cell"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    function showTimetable() {
+        var teacher = document.getElementById('teacher').value;
+        var timetable = document.getElementById('timetableContainer');
+        if(teacher) {
+            timetable.style.display = 'block';
+            // Możesz dodać logikę do filtrowania planu według nauczyciela
+        } else {
+            timetable.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>
